@@ -9,5 +9,6 @@ return function()
     -- Emmylua loud semantic tokens
     hl("@lsp.type.keyword.lua", {})
     hl("@lsp.type.string.lua", {})
+    hl("@lsp.typemod.string.static.lua", { link = "String" })
     hl("@lsp.type.comment.lua", {})
 end
