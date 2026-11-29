@@ -23,11 +23,12 @@
             "$XDG_DATA_HOME/nvim/site/pack/core/opt/blink.cmp/lua",
             "$XDG_DATA_HOME/nvim/site/pack/core/opt/gitsigns.nvim/lua",
             "$XDG_DATA_HOME/nvim/site/pack/core/opt/neogit/lua",
-            "$XDG_DATA_HOME/nvim/site/pack/core/opt/nvim-lspconfig/lua",
             "$XDG_DATA_HOME/nvim/site/pack/core/opt/nvim-treesitter/lua",
             "$XDG_DATA_HOME/nvim/site/pack/core/opt/nvim-tree.lua/lua",
             "$XDG_DATA_HOME/nvim/site/pack/core/opt/fzf-lua/lua",
+            "$XDG_CONFIG_HOME/nvim/local/start/restaurus/lua",
             "$HOME/code/nvim-plugins/start/nvim-dap-view/lua",
+            "$HOME/code/nvim-plugins/start/nvim-dap-js/lua",
             "$HOME/code/nvim-plugins/start/nvim-dap/lua"
         ]
     }
