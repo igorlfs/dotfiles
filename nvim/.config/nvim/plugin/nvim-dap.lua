@@ -52,7 +52,7 @@ util.keymap("<F8>", function()
         default = default and default.logMessage,
     }, function(input)
         if input then
-            dap.set_breakpoint(nil, nil, input)
+            dap.set_breakpoint(default and default.condition, default and default.hitCondition, input)
         end
     end)
 end, "Toggle Logpoint")
@@ -72,7 +72,7 @@ util.keymap("<F21>", function()
         default = default and default.condition,
     }, function(input)
         if input then
-            dap.set_breakpoint(input)
+            dap.set_breakpoint(input, default and default.hitCondition, default and default.logMessage)
         end
     end)
 end, "Conditional Breakpoint")
