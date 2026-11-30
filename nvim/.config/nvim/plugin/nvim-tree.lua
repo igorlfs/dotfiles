@@ -15,6 +15,9 @@ require("nvim-tree").setup({
             bookmarks_placement = "right_align",
         },
     },
+    experimental = {
+        git_async_load = true,
+    },
     sync_root_with_cwd = true,
     on_attach = function(bufnr)
         local api = require("nvim-tree.api")
