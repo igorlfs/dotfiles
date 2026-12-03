@@ -18,6 +18,13 @@ require("nvim-tree").setup({
     experimental = {
         git_async_load = true,
     },
+    actions = {
+        file_popup = {
+            open_win_config = {
+                border = "rounded",
+            },
+        },
+    },
     sync_root_with_cwd = true,
     on_attach = function(bufnr)
         local api = require("nvim-tree.api")
