@@ -62,7 +62,8 @@ M.git_hunks = function()
 end
 
 M.dap_session = function()
-    if not package.loaded["dap"] or require("dap").session() == nil then
+    local ok, result = pcall(require("dap").session)
+    if not ok or not result then
         return ""
     end
 
@@ -76,11 +77,11 @@ M.dap_session = function()
 end
 
 M.vim_session = function()
-    if not package.loaded["restaurus"] then
+    local ok, result = pcall(require("restaurus").session_name)
+
+    if not ok then
         return ""
     end
-
-    local result = require("restaurus").session_name()
 
     -- Handle special "temporary" session
     if result == nil or result == "__" then
