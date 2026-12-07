@@ -9,6 +9,12 @@ api.nvim_create_autocmd("FileType", {
     command = "setlocal wrap",
 })
 
+api.nvim_create_autocmd("FileType", {
+    desc = "cursorlineopt",
+    pattern = { "csv", "nvim-pack" },
+    command = "setlocal cursorlineopt+=screenline",
+})
+
 api.nvim_create_autocmd("BufWinEnter", {
     desc = "Reset miscellaneous options for miscellaneous buffers",
     callback = function()
@@ -37,9 +43,7 @@ api.nvim_create_autocmd("FileType", {
         end
 
         if vim.bo[args.buf].buftype == "" then
-            util.keymap("<CR>", function()
-                vim.cmd.normal("v" .. vim.v.count1 .. "an")
-            end, { buf = args.buf })
+            util.keymap("<CR>", function() vim.cmd.normal("v" .. vim.v.count1 .. "an") end, { buf = args.buf })
             util.keymap("<CR>", "an", { remap = true, buf = args.buf }, { "x", "o" })
             util.keymap("<BS>", "in", { remap = true, buf = args.buf }, { "x", "o" })
         end
@@ -140,9 +144,11 @@ api.nvim_create_autocmd("LspAttach", {
 
         require("igorlfs.util").lsp_auto_format(client, buf)
 
-        vim.keymap.set("n", "<A-h>", function()
+        local toggle_inlay_hints = function()
             lsp.inlay_hint.enable(not lsp.inlay_hint.is_enabled({ bufnr = buf }), { bufnr = buf })
-        end, { buf = buf, desc = "Toggle Hints" })
+        end
+
+        util.keymap("<A-h>", toggle_inlay_hints, { buf = buf, desc = "Toggle Hints" })
     end,
 })
 
