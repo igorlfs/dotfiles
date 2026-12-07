@@ -63,11 +63,7 @@ require("dap-view").setup({
         position = function(prev)
             local wins = api.nvim_tabpage_list_wins(0)
 
-            if
-                vim.iter(wins):find(function(win)
-                    return vim.w[win].dapview_win_term
-                end)
-            then
+            if vim.iter(wins):find(function(win) return vim.w[win].dapview_win_term end) then
                 return prev
             end
 

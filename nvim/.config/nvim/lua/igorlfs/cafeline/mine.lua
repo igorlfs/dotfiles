@@ -8,7 +8,7 @@ return function(p)
     hl("StatusLineVimSelection", { link = "TermCursor" })
     hl("StatusLineAutoFormat", { link = "DiagnosticWarn" })
     hl("StatusLineVimSpell", { link = "Function" })
-    hl("StatusLineDapIcon", { link = "Function" })
+    hl("StatusLineDapIcon", { link = "Boolean" })
     hl("StatusLineCursorFollow", { link = "Boolean" })
     hl("StatusLineBusy", { link = "Boolean" })
 
