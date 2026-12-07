@@ -142,7 +142,36 @@ api.nvim_create_autocmd("LspAttach", {
             })
         end
 
-        require("igorlfs.util").lsp_auto_format(client, buf)
+        if client:supports_method("textDocument/formatting", buf) then
+            api.nvim_create_autocmd("BufWritePre", {
+                buffer = buf,
+                callback = function()
+                    if vim.g.disable_autoformat then
+                        return
+                    end
+
+                    ---@type string[]
+                    ---@param cli vim.lsp.Client
+                    ---@return string
+                    local clients = vim.b.clients
+                        or vim.tbl_map(function(cli) return cli.name end, lsp.get_clients({ bufnr = buf }))
+
+                    -- This can get outdated if a client detaches, but that's unlikely irl
+                    if vim.b.clients == nil then
+                        vim.b.clients = clients
+                    end
+
+                    if
+                        vim.tbl_contains(clients, "stylua")
+                        and vim.tbl_contains({ "lua_ls", "emmylua_ls" }, client.name)
+                    then
+                        return
+                    end
+
+                    lsp.buf.format({ bufnr = buf, id = client.id })
+                end,
+            })
+        end
 
         local toggle_inlay_hints = function()
             lsp.inlay_hint.enable(not lsp.inlay_hint.is_enabled({ bufnr = buf }), { bufnr = buf })
