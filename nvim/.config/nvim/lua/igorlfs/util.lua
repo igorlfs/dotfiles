@@ -48,24 +48,20 @@ function M.lsp_auto_format(client, buf)
                     return
                 end
 
-                local clients = vim.iter(vim.lsp.get_clients({ bufnr = buf }))
-                    :map(
-                        ---@param cli vim.lsp.Client
-                        function(cli)
-                            return cli.name
-                        end
-                    )
-                    :totable()
+                ---@type string[]
+                ---@param cli vim.lsp.Client
+                ---@return string
+                local clients = vim.b.clients
+                    or vim.tbl_map(function(cli) return cli.name end, vim.lsp.get_clients({ bufnr = buf }))
+
+                -- This can get outdated if a client detaches, but that's unlikely irl
+                if vim.b.clients == nil then
+                    vim.b.clients = clients
+                end
 
                 if
                     vim.tbl_contains(clients, "stylua")
                     and vim.tbl_contains({ "lua_ls", "emmylua_ls" }, client.name)
-                then
-                    return
-                end
-
-                if
-                    vim.tbl_contains(clients, "oxfmt") and vim.tbl_contains({ "tsc", "svelte", "jsonls" }, client.name)
                 then
                     return
                 end
