@@ -15,7 +15,7 @@ return function(p)
     hl("NvimTreeSymlink", { fg = p.pink })
     hl("NvimTreeWinSeparator", { fg = p.base, bg = p.base })
 
-    hl("NvimSurroundHighlight", { blink = true })
+    hl("NvimSurroundHighlight", { dim = true })
 
     hl("FzfLuaNormal", { link = "NormalFloat" })
     hl("FzfLuaBorder", { link = "FloatBorder" })

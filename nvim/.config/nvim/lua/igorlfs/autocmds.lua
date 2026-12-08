@@ -11,7 +11,7 @@ api.nvim_create_autocmd("FileType", {
 
 api.nvim_create_autocmd("FileType", {
     desc = "cursorlineopt",
-    pattern = { "csv", "nvim-pack" },
+    pattern = { "csv", "nvim-pack", "NeogitLogView" },
     command = "setlocal cursorlineopt+=screenline",
 })
 
