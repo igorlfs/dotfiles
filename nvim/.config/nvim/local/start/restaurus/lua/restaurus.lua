@@ -93,9 +93,12 @@ M.list = function()
     }, function(item)
         if item then
             -- Vim(normal):Can't re-enter normal mode from terminal mode
-            vim.defer_fn(function()
-                vim.cmd("source " .. SHARED_SESSIONS_PATH .. "/" .. fn.fnameescape(item))
-            end, 10)
+            vim.defer_fn(
+                function()
+                    vim.cmd("source " .. SHARED_SESSIONS_PATH .. "/" .. fn.fnameescape(item))
+                end,
+                10
+            )
         end
     end)
 end

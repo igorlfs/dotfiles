@@ -35,12 +35,18 @@ require("gitsigns").setup({
         util.keymap("<leader>hb", function()
             gitsigns.blame_line({ full = true })
         end, "Hunk Blame")
-        util.keymap("<leader>hs", function()
-            gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-        end, "Stage selection", "v")
-        util.keymap("<leader>hr", function()
-            gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-        end, "Reset selection", "v")
+        util.keymap(
+            "<leader>hs",
+            function() gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
+            "Stage selection",
+            "v"
+        )
+        util.keymap(
+            "<leader>hr",
+            function() gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
+            "Reset selection",
+            "v"
+        )
         util.keymap("<leader>bs", gitsigns.stage_buffer, "Buffer Stage")
         util.keymap("<leader>br", gitsigns.reset_buffer, "Buffer Reset")
         util.keymap("<A-b>", gitsigns.toggle_current_line_blame, "Toggle Blame")
