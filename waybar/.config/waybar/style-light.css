@@ -1,4 +1,4 @@
-@import "mocha.css";
+@import "light.css";
 
 * {
     font-family: ZedMono Nerd Font;
@@ -9,6 +9,7 @@
 
 window#waybar {
     border-bottom: 0px;
+    background-color: @base;
 }
 
 #window {
@@ -28,12 +29,13 @@ window#waybar {
 }
 
 #workspaces button.active {
-    background-color: @surface2;
+    background-color: @crust;
     box-shadow: inset 0 -1px @text;
 }
 
 #workspaces button.urgent {
     background-color: @red;
+    color: @crust;
 }
 
 @keyframes blink {
@@ -83,17 +85,16 @@ label:focus {
 }
 
 #tray {
-    background-color: @base;
+    background-color: @overlay;
 }
 
 #idle_inhibitor {
     padding: 0 10px;
-    background-color: @crust;
+    background-color: @overlay;
 }
 
 #idle_inhibitor.activated {
-    background-color: @text;
-    color: @crust;
+    background-color: @red;
 }
 
 #pulseaudio.mic.source-muted,

@@ -1,0 +1,119 @@
+@import "mocha.css";
+
+* {
+    font-family: ZedMono Nerd Font;
+    font-size: 12.5px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+window#waybar {
+    border-bottom: 0px;
+    background-color: @base;
+}
+
+#window {
+    font-family: sans-serif;
+    padding: 4px 0px;
+    color: @text;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    background-color: transparent;
+    color: @text;
+}
+
+#workspaces button:hover {
+    background: @base;
+}
+
+#workspaces button.active {
+    background-color: @crust;
+    box-shadow: inset 0 -1px @text;
+}
+
+#workspaces button.urgent {
+    background-color: @red;
+}
+
+@keyframes blink {
+    to {
+        background-color: @text;
+        color: @crust;
+    }
+}
+
+#battery.critical:not(.charging) {
+    background-color: @red;
+    color: @text;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+label:focus {
+    background-color: @crust;
+}
+
+#pulseaudio,
+#cpu,
+#battery,
+#clock,
+#bluetooth,
+#tray,
+#network {
+    color: @crust;
+    padding: 0 10px;
+}
+
+#workspaces {
+    margin: 0 4px;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left>widget:first-child>#workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right>widget:last-child>#workspaces {
+    margin-right: 0;
+}
+
+#tray {
+    background-color: @base;
+}
+
+#idle_inhibitor {
+    padding: 0 10px;
+    background-color: @crust;
+}
+
+#idle_inhibitor.activated {
+    background-color: @red;
+    color: @crust;
+}
+
+#pulseaudio.mic.source-muted,
+#pulseaudio.vol.muted,
+#network.disconnected {
+    background-color: @red;
+}
+
+#bluetooth,
+#clock {
+    background-color: @blue;
+}
+
+#pulseaudio,
+#battery {
+    background-color: @yellow;
+}
+
+#network,
+#battery.charging {
+    background-color: @green;
+}
