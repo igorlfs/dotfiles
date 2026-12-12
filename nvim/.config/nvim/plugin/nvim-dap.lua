@@ -113,16 +113,24 @@ api.nvim_create_autocmd("SessionWritePre", {
 
 api.nvim_create_autocmd("SessionLoadPost", {
     callback = function()
-        if vim.g.DAP_breakpoints == nil then
-            return
-        end
-
         ---@type table<string,integer>
         local bufs_by_name = {}
 
         for _, buf in ipairs(api.nvim_list_bufs()) do
             local buf_name = api.nvim_buf_get_name(buf)
             bufs_by_name[buf_name] = buf
+
+            if vim.startswith(buf_name, "dap-src://") then
+                vim.schedule(function()
+                    if api.nvim_buf_is_valid(buf) then
+                        api.nvim_buf_delete(buf, { force = true })
+                    end
+                end)
+            end
+        end
+
+        if vim.g.DAP_breakpoints == nil then
+            return
         end
 
         for _, breakpoint in ipairs(vim.json.decode(vim.g.DAP_breakpoints) or {}) do
