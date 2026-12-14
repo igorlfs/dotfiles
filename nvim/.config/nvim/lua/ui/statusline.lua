@@ -62,8 +62,14 @@ M.git_hunks = function()
 end
 
 M.dap_session = function()
-    local ok, result = pcall(require("dap").session)
-    if not ok or not result then
+    local ok, _ = pcall(require, "dap")
+
+    if not ok then
+        return ""
+    end
+
+    local session = require("dap").session()
+    if session == nil then
         return ""
     end
 
@@ -77,9 +83,15 @@ M.dap_session = function()
 end
 
 M.vim_session = function()
-    local ok, result = pcall(require("restaurus").session_name)
+    local ok, _ = pcall(require, "restaurus")
 
     if not ok then
+        return ""
+    end
+
+    local result = require("restaurus").session_name()
+
+    if result == nil then
         return ""
     end
 
