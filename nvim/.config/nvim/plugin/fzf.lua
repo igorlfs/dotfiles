@@ -16,6 +16,7 @@ fzflua.setup({
     winopts = {
         border = "solid",
         preview = {
+            wrap = true,
             border = "solid",
         },
     },
@@ -60,9 +61,8 @@ util.keymap("<leader>fb", fzflua.buffers, "FZF Buffers")
 util.keymap("<leader>fw", fzflua.grep_cword, "FZF Word")
 util.keymap("<leader>fz", fzflua.zoxide, "FZF Zoxide")
 util.keymap("<leader>fr", fzflua.resume, "FZF Resume")
+util.keymap("<leader>fc", fzflua.git_bcommits, "FZF Buffer Commit History")
 util.keymap("<leader>fd", fzflua.diagnostics_workspace, "FZF Diagnostics")
-util.keymap("<leader>db", fzflua.dap_breakpoints, "DAP Breakpoints")
-util.keymap("<leader>df", fzflua.dap_frames, "DAP Frames")
 util.keymap("grt", fzflua.lsp_typedefs, "FZF Type Definition")
 util.keymap("grr", fzflua.lsp_references, "LSP Find References")
 util.keymap("gO", fzflua.lsp_document_symbols, "Document Symbols")
