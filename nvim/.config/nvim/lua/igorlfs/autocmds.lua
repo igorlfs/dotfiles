@@ -66,7 +66,7 @@ api.nvim_create_autocmd("User", {
 api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
     desc = "Highlight after operation",
     callback = function(args)
-        vim.hl.hl_op({ higroup = args.event == "TextPutPost" and "Visual" })
+        vim.hl.hl_op({ higroup = args.event })
     end,
 })
 
