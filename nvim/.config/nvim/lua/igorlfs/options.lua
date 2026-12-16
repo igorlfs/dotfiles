@@ -29,6 +29,7 @@ o.shadafile = "NONE" -- Don't save history
 
 o.completeopt = { "menuone", "popup", "noselect", "fuzzy" } -- More intuitive completion options
 o.pumheight = 10 -- Limit completion window up to 10 lines
+o.wildmode = { "noselect:lastused", "full" }
 
 -- Softwrap
 

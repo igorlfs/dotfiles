@@ -181,6 +181,12 @@ api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
+api.nvim_create_autocmd("CmdlineChanged", {
+    pattern = { ":", "/", "?" },
+    -- Sigh... https://github.com/neovim/neovim/issues/36985
+    command = "call wildtrigger()",
+})
+
 api.nvim_create_autocmd("LspProgress", {
     callback = function(ev)
         local value = ev.data.params.value or {}
